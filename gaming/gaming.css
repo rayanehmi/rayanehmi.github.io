@@ -1,0 +1,427 @@
+.collection {
+  margin-top: clamp(.55rem, 1.6vw, 1.8rem);
+}
+
+.collection header, .shelf-controls:not([hidden]), .shelf-controls button {
+  display: flex;
+  align-items: center;
+}
+
+.collection header {
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+  padding: clamp(.4rem, 1vw, 1rem) 0;
+  margin: 0 0 .55rem;
+}
+
+.collection h1 {
+  margin: 0;
+  font: italic clamp(2rem, 5.5vw, 5.3rem)/1.08 Georgia, "Times New Roman", serif;
+  letter-spacing: -.055em;
+}
+
+.shelf-controls {
+  gap: .45rem;
+}
+
+.shelf-controls button {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #45454a;
+  border-radius: 2rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+  cursor: pointer;
+  font: 550 .9rem/1 system-ui, sans-serif;
+}
+
+.shelf-controls svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shelf-controls button:is(:hover,:focus-visible) {
+  border-color: var(--accent);
+  background: #211d2b;
+}
+
+.collection :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#shelf {
+  --gap: clamp(.65rem, 1.15vw, 1.15rem);
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  overflow-anchor: none;
+}
+
+#shelf.ready {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  scrollbar-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#shelf.ready::-webkit-scrollbar {
+  display: none;
+}
+
+#shelf.dragging {
+  cursor: grabbing;
+}
+
+#shelf ul {
+  flex: none;
+  display: flex;
+  gap: var(--gap);
+  padding: 0 var(--gap) 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+#shelf li {
+  width: clamp(8.4rem, 13.6vw, 13.4rem);
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: clamp(.65rem, 1vw, 1rem);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+#shelf img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+#shelf li span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 38% 0 10%;
+  background: linear-gradient(transparent, #020e26ed);
+  font: 750 clamp(1.18rem, 2vw, 1.95rem)/1 system-ui, sans-serif;
+  text-align: center;
+  letter-spacing: -.05em;
+}
+
+.shelf-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .collection { margin-top: 0; }
+  .shelf-controls { gap: .25rem; }
+  #shelf li { width: clamp(7.4rem, 36vw, 11rem); }
+}
+
+.gaming-timeline {
+  margin-block: clamp(2.5rem, 6vw, 6rem);
+}
+.gaming-timeline h2 {
+  margin: 0 0 1.65rem;
+  font-size: clamp(1.7rem, 4vw, 3.35rem);
+  font-weight: 820;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+.gaming-timeline-list {
+  --timeline-line: #604760;
+  --timeline-accent: #e6aef3;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  row-gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.gaming-timeline-list li {
+  position: relative;
+  min-width: 0;
+  border-top: 1px solid var(--timeline-line);
+  padding: 1.1rem .75rem .4rem 0;
+}
+.gaming-timeline-list li::before {
+  content: "";
+  position: absolute;
+  top: -.27rem;
+  left: 0;
+  width: .43rem;
+  height: .43rem;
+  background: #231826;
+  border: 1px solid #c19dc5;
+  border-radius: 50%;
+}
+.gaming-timeline-list > li > span,
+.gaming-timeline-list li small {
+  display: block;
+  color: #c3adbf;
+  font-size: .79rem;
+  line-height: 1.35;
+}
+.gaming-timeline-list > li > strong {
+  display: block;
+  margin-top: .33rem;
+  font-size: clamp(.9rem, 1.2vw, 1.08rem);
+  line-height: 1.28;
+}
+.gaming-timeline-list > li > small { margin-top: .3rem; }
+.gaming-timeline-list .gaming-timeline-highlight::before {
+  background: var(--timeline-accent);
+  border-color: var(--timeline-accent);
+  box-shadow: 0 0 0 .22rem #de88ef32;
+}
+.gaming-timeline-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .6rem;
+  color: var(--timeline-accent);
+  text-decoration: none;
+  line-height: 1.2;
+}
+.gaming-timeline-rank img { width: 36px; height: 36px; object-fit: contain; }
+.gaming-timeline-rank b { font-size: .8rem; }
+.gaming-timeline-rank small { white-space: nowrap; }
+@media (max-width: 1050px) {
+  .gaming-timeline-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 570px) {
+  .gaming-timeline-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gaming-timeline-list li { padding-right: .55rem; }
+}
+
+.league-rank {
+  margin-block: clamp(2.8rem, 7vw, 6rem) clamp(2.5rem, 6vw, 5rem);
+}
+.league-rank > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 4.1rem);
+  letter-spacing: -.075em;
+  line-height: 1;
+}
+.rank-figure { margin: 0; }
+.rank-chart {
+  border: 1px solid #3e304d;
+  background: radial-gradient(ellipse at 86% 19%, #342243 0, #18131f 44%, #141219 79%);
+  padding: clamp(.55rem, 2.5vw, 2rem) clamp(.2rem, 2vw, 1.65rem) .25rem;
+}
+.rank-chart svg { width: 100%; height: auto; display: block; }
+.rank-peak {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: clamp(.35rem, 4.5vw, 3rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, 1.45vw, 1.1rem);
+  color: #ebd5fb;
+}
+.rank-peak img { width: clamp(2.15rem, 6vw, 4.25rem); height: auto; object-fit: contain; }
+.rank-peak span {
+  display: block;
+  font: 650 clamp(.62rem, 1.8vw, .86rem)/1.3 system-ui, sans-serif;
+  letter-spacing: .045em;
+}
+.rank-peak strong {
+  display: block;
+  font-size: clamp(1.45rem, 4.4vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+.rank-figure figcaption { margin-top: .65rem; color: #c9bccf; font-size: .82rem; }
+.rank-figure a { color: inherit; text-underline-offset: .17em; }
+.rank-details { margin-top: 1rem; max-width: 22rem; }
+.rank-details summary { width: fit-content; cursor: pointer; color: #ebd5fb; }
+.rank-details table { width: 100%; margin-top: .45rem; border-collapse: collapse; }
+.rank-details th, .rank-details td {
+  border-bottom: 1px solid #3e304d; text-align: left; padding: .3rem .1rem;
+}
+.rank-details td, .rank-details thead th:last-child { text-align: right; }
+.rank-details tbody th { font-weight: 500; }
+.rank-details i {
+  display: inline-block; width: .66rem; height: .66rem; margin-right: .55rem;
+  border-radius: 50%; background: var(--tier);
+}
+
+.rank-aside { margin: -.35rem 0 1.2rem; color: #c9bccf; font: italic 1.07rem/1.35 Georgia, serif; }
+.rank-copyright { color: #b7a9be; font-size: .73rem; margin-top: 1.15rem; }
+
+.gaming-timeline-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.85rem, 2.2vw, 2rem);
+}
+.gaming-timeline-list li { padding-right: 0; }
+.history-art {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; place-items: center; aspect-ratio: 1.53;
+  margin-bottom: .75rem; border: 1px solid #473653; border-radius: .6rem;
+  background: #211a2b;
+}
+.history-art::before {
+  content: ""; position: absolute; inset: -18%; z-index: -1;
+  background: var(--art) center / cover no-repeat; filter: blur(18px) brightness(.53) saturate(.9);
+}
+.history-art > img {
+  display: block; position: absolute; width: auto; height: 92%; max-width: 90%;
+  object-fit: contain; filter: drop-shadow(0 3px 7px #100c17aa);
+}
+.history-platform {
+  position: absolute; right: .3rem; bottom: .3rem;
+  display: grid; place-items: center; width: 2.05rem; height: 2.05rem;
+  border: 1px solid #f3def66b; border-radius: .48rem;
+  background: #201830ec; color: #fff1ff;
+}
+.history-platform svg {
+  width: 1.22rem; height: 1.22rem; fill: none; stroke: currentColor;
+  stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round;
+}
+.gaming-timeline-highlight .history-art { border-color: #b087c4; }
+.rank-chart { position: relative; isolation: isolate; overflow: hidden; }
+.rank-kogmaw {
+  position: absolute; z-index: -1; width: min(74%, 46rem); height: 108%;
+  left: 7%; bottom: -7%; object-fit: cover; object-position: 64% 48%;
+  opacity: .43; pointer-events: none;
+  mask-image: radial-gradient(ellipse at 63% 52%, #000 24%, #000c 42%, transparent 73%);
+}
+@media (max-width: 740px) {
+  .gaming-timeline-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .gaming-timeline-list li { padding-top: .8rem; }
+  .history-art { margin-bottom: .55rem; }
+  .history-platform { width: 1.65rem; height: 1.65rem; }
+  .history-platform svg { width: 1.06rem; height: 1.06rem; }
+  .rank-kogmaw { width: 81%; left: 3%; height: 90%; bottom: -7%; opacity: .39; }
+}
+
+#shelf .clash-cover {
+  background: radial-gradient(ellipse at 42% 31%, #284c78 0, #171a36 65%, #251b39);
+}
+#shelf .clash-cover img { width: 87%; height: auto; margin: 18% auto 0; object-fit: contain; }
+#shelf .clash-cover span { padding: .8rem 0 16%; background: none; }
+.timeline-heading { display: flex; align-items: flex-start; gap: .75rem; justify-content: space-between; }
+.timeline-heading h2 { margin: 0 0 clamp(1.05rem, 3vw, 2rem); }
+.timeline-arrows:not([hidden]) { display: flex; gap: .35rem; }
+.timeline-arrows button {
+  min-width: 2.75rem; min-height: 2.75rem; border: 1px solid #62506c;
+  border-radius: 999px; background: #211a2b; color: #efe7f5;
+  font: 500 1.65rem/1 system-ui,sans-serif; cursor: pointer;
+}
+.timeline-arrows button:disabled { opacity: .38; cursor: default; }
+.timeline-arrows button:not(:disabled):hover { border-color: #e6aef3; }
+.console-track {
+  overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin;
+  scrollbar-color: #77518b transparent; padding: 0 0 .65rem;
+}
+.console-track:focus-visible, .timeline-arrows button:focus-visible { outline: 2px solid #e6aef3; outline-offset: 3px; }
+.gaming-timeline-list {
+  --line-y: .75rem;
+  display: grid; position: relative; grid-template-columns: repeat(8, minmax(0, 1fr));
+  min-width: max(100%, 56rem); gap: 0; isolation: isolate;
+}
+.gaming-timeline-list::before {
+  content: ""; position: absolute; inset: auto 6.25% var(--line-y);
+  height: 2px; background: linear-gradient(90deg, #8264b8, #b593ee 23%, #dea7ef 56%, #f4c38e 100%);
+  border-radius: 3px; z-index: -1;
+}
+.gaming-timeline-list li {
+  border: 0; padding: 0 clamp(.32rem, .75vw, .65rem) 2.15rem; text-align: center;
+}
+.gaming-timeline-list li::before {
+  top: auto; left: 50%; bottom: calc(var(--line-y) - .24rem); transform: translateX(-50%);
+  background: #b289d9; border: 2px solid #1b1423; width: .66rem; height: .66rem;
+}
+.gaming-timeline-list li::after {
+  content: ""; position: absolute; bottom: calc(var(--line-y) + .28rem); left: 50%;
+  height: .63rem; width: 1px; background: #b28cce70;
+}
+.gaming-timeline-list li:last-child::before { background: #ffd1a1; }
+.gaming-timeline-list .gaming-timeline-highlight::before {
+  background: #efc4ff; border-color: #462853; box-shadow: 0 0 0 .18rem #de88ef54;
+}
+.timeline-photo {
+  height: clamp(4.5rem, 7.7vw, 6.3rem); display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 76%, #68458063, transparent 70%);
+  margin-bottom: .6rem;
+}
+.timeline-photo > img, .timeline-photo > svg {
+  display: block; width: 100%; max-width: 9.5rem; height: 100%;
+  max-height: 6rem; object-fit: contain; filter: drop-shadow(0 5px 5px #090710bc);
+}
+.gaming-timeline-highlight .timeline-photo { background: radial-gradient(ellipse at 50% 74%, #89569b86, transparent 71%); }
+.gaming-timeline-list > li > span { color: #f2e7fb; font-weight: 720; font-size: .88rem; }
+.gaming-timeline-list > li > strong { color: #d3bfdc; font-weight: 490; font-size: .81rem; }
+.gaming-timeline-list > li > small { font-size: .72rem; }
+.gaming-timeline-rank { justify-content: center; text-align: left; }
+.gaming-timeline-rank img { width: 28px; height: 28px; }
+.console-credits { color: #c3adbf; font-size: .73rem; margin-top: .5rem; }
+.console-credits p { margin: .38rem 0; }
+.console-credits a { color: inherit; }
+.console-credits summary { width: fit-content; cursor: pointer; }
+.timeline-photo { position: relative; }
+.timeline-photo > img, .timeline-photo > svg {
+  position: absolute; inset: 0; margin: auto; max-height: 100%;
+}
+
+.gaming-timeline-list {
+  --era-photo: clamp(4.5rem, 7.7vw, 6.3rem);
+  --era-label: 2rem;
+  --era-marker: 1.65rem;
+}
+.gaming-timeline-list::before {
+  inset: calc(var(--era-photo) + var(--era-label) + var(--era-marker) / 2) 6.25% auto;
+  transform: translateY(-50%);
+}
+.gaming-timeline-list li { padding-bottom: .35rem; }
+.gaming-timeline-list li::before, .gaming-timeline-list li::after { content: none; }
+.gaming-timeline-list .timeline-photo { height: var(--era-photo); margin-bottom: 0; }
+.gaming-timeline-list > li > span:not(.timeline-dot) {
+  height: var(--era-label); display: grid; align-content: end;
+  line-height: 1.13;
+}
+.gaming-timeline-list .timeline-dot {
+  height: var(--era-marker); display: grid; place-items: center;
+}
+.timeline-dot::before {
+  content: ""; width: .66rem; height: .66rem; border-radius: 50%;
+  border: 2px solid #1b1423; background: #b289d9;
+}
+.gaming-timeline-highlight .timeline-dot::before {
+  background: #efc4ff; border-color: #462853; box-shadow: 0 0 0 .18rem #de88ef54;
+}
+.gaming-timeline-list li:last-child .timeline-dot::before { background: #ffd1a1; }
+.timeline-art {
+  width: 100%; max-width: 8.4rem; height: clamp(4.15rem, 7.4vw, 6.8rem);
+  margin: 0 auto .48rem;
+}
+.timeline-art img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 3px 6px #090710bc);
+}
+.rank-chart {
+  background: #181220;
+}
+.rank-chart::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, #1a12239e 0%, #2114291f 45%, #160e1cb0 100%),
+              linear-gradient(0deg, #140e1ac2 0%, transparent 64%);
+}
+.rank-kogmaw {
+  inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%;
+  mask-image: none; opacity: .58;
+}

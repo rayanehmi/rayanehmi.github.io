@@ -1,0 +1,169 @@
+.engineering {
+  --gap: clamp(2rem, 4.5vw, 5rem);
+  --secondary: #c3c2bf;
+  padding-top: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+.projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+h1, h2, p, figure { margin: 0 }
+h1 {
+  font-size: clamp(3rem, 8.4vw, 8rem);
+  letter-spacing: -.085em;
+  font-weight: 860;
+  line-height: .96;
+  margin-left: -.055em;
+}
+h2 {
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  margin-bottom: .6rem;
+}
+article p {
+  color: var(--secondary);
+  font-size: clamp(1rem, 1.25vw, 1.16rem);
+  max-width: 53ch;
+}
+.engineering a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .26em;
+}
+.engineering a:hover { color: white }
+.robot {
+  grid-area: 1 / 2;
+  contain: size;
+  min-height: 21rem;
+  display: flex;
+  flex-direction: column;
+}
+.robot img {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 51%;
+}
+figcaption, .links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+.robot figcaption {
+  padding: 1rem 0 .15rem;
+  font-weight: 650;
+}
+.planned, .robot a, .format {
+  font-size: .875rem;
+  letter-spacing: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+.planned { margin-left: .5rem }
+.minegpt {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(1.2rem, 3vw, 2.8rem) var(--gap);
+  padding: clamp(1.35rem, 3.5vw, 3.5rem) 0 var(--gap);
+  margin-bottom: var(--gap);
+  border-bottom: 1px solid var(--line);
+}
+.minegpt-copy .mono { color: var(--accent); margin-bottom: .65rem; }
+.minegpt h1 { margin-bottom: clamp(.85rem, 2vw, 1.4rem); }
+.minegpt-video { grid-area: 1 / 2 / span 2; align-self: center; min-width: 0; }
+.minegpt-video iframe {
+  width: 100%; height: auto; aspect-ratio: 16 / 9;
+  display: block; border: 0; background: #171513;
+}
+.minegpt-video-fallback { display: inline-block; margin-top: .55rem; font-size: .9rem; }
+.minegpt-credit {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: clamp(1rem, 3vw, 2.5rem);
+}
+.minegpt-credit strong {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--accent);
+  font-size: clamp(1.8rem, 4vw, 3.25rem);
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  .minegpt { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .minegpt-video { grid-area: auto; }
+}
+.aviation {
+  margin-top: var(--gap);
+  padding: var(--gap) 0 1rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--gap);
+}
+.aviation .mono {
+  color: var(--accent);
+  font-size: .875rem;
+  letter-spacing: .09em;
+  margin-bottom: .9rem;
+}
+.aviation .links { justify-content: start; column-gap: 1.5rem }
+.links { margin-top: 1rem }
+.simulation {
+  margin-top: 1.4rem;
+  background: #1b1918;
+  border: 1px solid #403831;
+}
+canvas { display: block; width: 100%; height: auto }
+.simulation figcaption {
+  border-top: 1px solid #403831;
+  padding: .55rem .85rem;
+  gap: .3rem;
+}
+.controls { display: flex; gap: .3rem }
+button, .counter {
+  font: 550 .9rem/1.25 ui-monospace, monospace;
+  color: var(--secondary);
+}
+button {
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ink);
+  padding: .4rem .75rem;
+  min-height: 44px;
+}
+button:hover { background: #3a3026 }
+button:focus-visible { outline: 2px solid white; outline-offset: 2px }
+#play { width: 5rem; background: var(--accent); color: #191613 }
+#play:hover { background: #ffdfbf }
+@media(max-width: 900px) {
+  .projects, .aviation { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) }
+}
+@media(max-width: 760px) {
+  .projects, .aviation { grid-template-columns: 1fr }
+  .projects { row-gap: 1.5rem }
+  h1 { font-size: 14.5vw }
+  .robot { grid-area: auto; contain: none; min-height: 0 }
+  .robot img {
+    height: clamp(240px, 74vw, 340px);
+    flex: none;
+    object-position: 50% 38%;
+  }
+  .robot figcaption { padding-top: .65rem; gap: .3rem .7rem }
+  .robot a, .planned, .format { font-size: .8125rem }
+  .aviation article + article { border-top: 1px solid var(--line); padding-top: var(--gap) }
+  .simulation figcaption { padding: .45rem }
+  .controls { gap: 0 }
+  button { padding-inline: .55rem }
+  #play { width: 4.1rem }
+  .counter { font-size: .8rem }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  <meta name="color-scheme" content="dark">
+  <title>Engineering / Rayane</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="engineering.css?v=ad93c16f1d">
+  <script defer src="life.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="mast">
+      <a class="brand" href="../">Rayane Hachemi</a>
+      <nav class="nav" aria-label="Portfolio">
+        <a href="../racing/">Racing</a>
+        <a href="../gaming/">Gaming</a>
+        <a href="../engineering/" aria-current="page">Engineering</a>
+        <a class="nav-pro" href="../cv/">CV</a>
+      </nav>
+    </header>
+    <main class="engineering">
+      <article class="minegpt" id="minegpt" aria-labelledby="minegpt-title">
+        <div class="minegpt-copy">
+          <p class="mono">2023</p>
+          <h1 id="minegpt-title">MineGPT</h1>
+          <p>Before AI agents were everywhere, I built one that could play Minecraft. GPT-4 decided what to do and wrote Mineflayer commands to control its bot body in game.</p>
+        </div>
+        <div class="minegpt-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/jciTzRck-tw" title="MineGPT gameplay demo" width="640" height="360" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <a class="minegpt-video-fallback" href="https://youtu.be/jciTzRck-tw">Watch on YouTube</a>
+        </div>
+        <p class="minegpt-credit"><strong>$10,000</strong> in API credits for our research group through OpenAI’s Researcher Access Program.</p>
+      </article>
+      <div class="projects">
+        <figure class="robot">
+          <img src="../assets/microduck-pollen.webp" width="1012" height="1800" alt="A white and orange Microduck robot standing on a desk">
+          <figcaption>
+            <span>Microduck <span class="planned">Planned project</span></span>
+            <a href="https://pollen-robotics.com/microduck/press-kit/">Photo by Pollen Robotics</a>
+          </figcaption>
+        </figure>
+        <article class="life">
+          <h2>Game of Life in JAX</h2>
+          <p>I timed Python loops, vectorized JAX and JIT-compiled JAX on the same rules.</p>
+          <figure class="simulation" hidden>
+            <canvas width="768" height="304" role="img" aria-label="Conway’s Game of Life. A glider gun sends small groups of cells diagonally across the grid."></canvas>
+            <figcaption>
+              <div class="controls">
+                <button type="button" id="play">Play</button>
+                <button type="button" id="step">Step</button>
+                <button type="button" id="reset">Reset</button>
+              </div>
+              <span class="counter">Gen. <span id="generation">0</span></span>
+            </figcaption>
+          </figure>
+          <div class="links">
+            <a href="https://github.com/rayanehmi/game-of-life-jax#readme">See the benchmark</a>
+            <span class="format" hidden>JavaScript demo</span>
+          </div>
+        </article>
+      </div>
+      <section class="aviation" id="fuel-burn" aria-label="Two fuel-burn entries in the 2025 PRC Data Challenge">
+        <article>
+          <p class="mono">PRC DATA CHALLENGE 2025 / EURANOVA TEAM</p>
+          <h2>Estimating fuel burn...</h2>
+          <p>My team at Euranova placed third using CatBoost to estimate fuel burn from flight trajectories.</p>
+          <div class="links">
+            <a href="https://prc-data-challenge-2025.netlify.app/outcome.html#and-the-winners-are">See the results</a>
+            <a href="https://github.com/PRC-Data-Challenge-2025/outspoken-tornado#readme">See our approach</a>
+          </div>
+        </article>
+        <article>
+          <p class="mono">PRC DATA CHALLENGE 2025 / SOLO</p>
+          <h2>...with LLMs</h2>
+          <p>For my solo entry, I had to figure out how to make around 70,000 predictions without blowing my budget. I shortened the prompts and built experimental Groq batch support for LiteLLM and DSPy, bringing the API cost down to about $10.</p>
+          <div class="links">
+            <a href="https://github.com/PRC-Data-Challenge-2025/polite-emu#readme">Read the experiment</a>
+            <a href="https://github.com/stanfordnlp/dspy/issues/9102">DSPy discussion</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

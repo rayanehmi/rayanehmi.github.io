@@ -1,0 +1,53 @@
+.garage.racing {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: clamp(1.05rem, 3vw, 2.35rem);
+}
+.ride-eyebrow {
+  margin: 0 0 .45rem;
+  color: var(--accent);
+}
+.garage-heading h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.5vw, 4.45rem);
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+.garage-canvas img.garage-fallback {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+}
+.garage-heading .garage-spec {
+  border: 0;
+  padding: 0;
+  font-size: clamp(.85rem, 1.65vw, 1.15rem);
+}
+.track-heading {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem;
+  margin-bottom: .95rem;
+}
+.track-heading h2, .track-heading p { margin: 0; }
+.track-heading p { color: var(--muted); font-size: .9rem; }
+@media (max-width: 430px) {
+  .garage-heading { gap: .6rem; }
+  .garage-heading h1 { font-size: clamp(1.45rem, 6.1vw, 1.8rem); }
+}
+
+.track-gallery {
+  display: grid;
+  grid-template-columns: 1.12fr 1.12fr .82fr;
+  gap: clamp(.85rem, 2vw, 1.45rem);
+  --photo-height: clamp(11rem, 23vw, 21rem);
+}
+.track-gallery figure { margin: 0; min-width: 0; }
+.track-gallery a { display: block; }
+.track-gallery img {
+  display: block; width: 100%; height: var(--photo-height);
+  object-fit: cover; background: var(--paper);
+}
+.track-gallery .track-portrait img { object-position: 54% 43%; }
+.track-gallery figcaption { margin-top: .55rem; font-size: .9rem; }
+.track-gallery figcaption span { color: var(--muted); }
+@media (max-width: 720px) {
+  .track-gallery { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .track-gallery img { height: auto; }
+}
