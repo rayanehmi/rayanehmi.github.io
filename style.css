@@ -101,3 +101,46 @@
 @media (max-width: 850px) {
   .cv-workshop.cv-rl-workshop { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* On phones, the same links form a vertical photo stack with diagonal seams. */
+@media(max-width:760px){
+  .portfolio-home .intro h1{font-size:clamp(3.2rem,10vw,5.5rem)}
+  .portfolio-home .brand{font-size:1.04rem}
+  .portfolio-home .mast .nav{font-size:.77rem;letter-spacing:.025em}
+  .portfolio-home .stage{
+    --slope:clamp(18px,6vw,34px);--seam:4px;
+    grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));
+    height:clamp(470px,139vw,708px);gap:0;background:#d9d4c6;transition:none
+  }
+  .portfolio-home .panel{
+    --cut-top:var(--slope);--cut-bottom:var(--slope);
+    display:block;min-height:0;
+    clip-path:polygon(0 var(--cut-top),100% 0,100% calc(100% - var(--cut-bottom)),0 100%)
+  }
+  .portfolio-home .panel + .panel{margin-top:calc(var(--seam) - var(--slope))}
+  .portfolio-home .panel:first-child{--cut-top:0px}
+  .portfolio-home .panel:last-child{--cut-bottom:0px}
+  .portfolio-home .panel.racing{--focal-y:100%}
+  .portfolio-home .panel.gaming{--focal-y:49%}
+  .portfolio-home .panel.engineering{--focal-y:38%}
+  .portfolio-home .panel .scene,
+  .portfolio-home .panel:hover .scene,
+  .portfolio-home .panel:focus-visible .scene{
+    transform:none;filter:none;background-position:center,50% var(--focal-y);
+    background-image:linear-gradient(13deg,#070709f5 0%,#070709a8 27%,transparent 63%),var(--photo)
+  }
+  .portfolio-home .panel .eyebrow{display:none}
+  .portfolio-home .panel-copy{
+    position:absolute;left:clamp(14px,4vw,27px);right:14px;bottom:clamp(13px,3.8vw,22px);
+    padding:0;min-height:0;gap:4px;text-shadow:0 2px 6px #000
+  }
+  .portfolio-home .panel h2{
+    width:fit-content;font-size:clamp(1.45rem,6.6vw,2.4rem);line-height:1.1;letter-spacing:-.05em
+  }
+  .portfolio-home .panel-copy .panel-caption{font-size:clamp(.875rem,3.8vw,1.05rem);max-width:100%}
+  .portfolio-home .panel:focus-visible .panel-copy{outline:2px solid #fff;outline-offset:3px}
+}
+@media(max-width:490px){
+  .portfolio-home .mast{flex-wrap:wrap;gap:0;padding:7px 0 0}
+  .portfolio-home .mast .nav{width:100%;justify-content:space-between}
+}
