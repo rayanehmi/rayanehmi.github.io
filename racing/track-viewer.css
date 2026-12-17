@@ -1,0 +1,45 @@
+.track-gallery.has-track-viewer a { cursor: zoom-in; }
+html:has(.track-viewer[open]) { overflow: hidden; }
+
+.track-viewer {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(96vw, 75rem);
+  max-width: none;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  color: #f4f1ed;
+  background: #111;
+}
+.track-viewer::backdrop { background: rgb(0 0 0 / 88%); }
+.track-viewer-panel { padding: clamp(.55rem, 2vw, 1rem); }
+.track-viewer-top, .track-viewer-controls { display: flex; align-items: center; gap: .65rem; }
+.track-viewer-top { justify-content: space-between; margin-bottom: .45rem; }
+.track-viewer-count { color: #bbb; font-variant-numeric: tabular-nums; }
+.track-viewer figure { margin: 0; }
+.track-viewer-image {
+  display: block;
+  width: 100%;
+  height: max(4rem, min(70dvh, calc(96dvh - 12rem)));
+  object-fit: contain;
+  background: #080808;
+}
+.track-viewer-caption { margin: .55rem 0; font-size: .95rem; line-height: 1.4; }
+.track-viewer-controls { justify-content: flex-end; }
+.track-viewer button {
+  min-height: 44px;
+  padding: .35rem .8rem;
+  color: inherit;
+  font: inherit;
+  background: #222;
+  border: 1px solid #6b6b6b;
+  cursor: pointer;
+}
+.track-viewer button:hover { background: #333; }
+.track-viewer button:focus-visible, .track-gallery a:focus-visible {
+  outline: 2px solid #ffdc65;
+  outline-offset: 3px;
+}

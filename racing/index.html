@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Racing / Rayane</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="racing.css?v=dbf26e08d3"></head><body><div class="shell"><header class="mast"><a class="brand" href="../">Rayane Hachemi</a><nav class="nav" aria-label="Portfolio"><a href="../racing/" aria-current="page">Racing</a><a href="../gaming/">Gaming</a><a href="../engineering/">Engineering</a><a class="nav-pro" href="../cv/">CV</a></nav></header><main><section class="garage racing" id="garage" aria-labelledby="garageTitle">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Racing / Rayane</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="racing.css?v=dbf26e08d3"><link rel="stylesheet" href="track-viewer.css"><script defer src="track-viewer.js"></script></head><body><div class="shell"><header class="mast"><a class="brand" href="../">Rayane Hachemi</a><nav class="nav" aria-label="Portfolio"><a href="../racing/" aria-current="page">Racing</a><a href="../gaming/">Gaming</a><a href="../engineering/">Engineering</a><a class="nav-pro" href="../cv/">CV</a></nav></header><main><section class="garage racing" id="garage" aria-labelledby="garageTitle">
 <div class="garage-heading"><div><p class="eyebrow ride-eyebrow">My ride</p><h1 id="garageTitle">208 GTi by Peugeot Sport</h1></div><span class="garage-spec">Track-prepped</span></div>
 <div class="garage-body"><div class="garage-stage"><div class="garage-canvas" tabindex="0" aria-label="Rotatable Peugeot model. Use the left and right arrow keys to turn, or drag." aria-describedby="garageHelp"><img class="garage-fallback" src="../assets/turntable-hd/02.webp?v=low12" alt="3D-rendered red Peugeot 208 GTi" fetchpriority="high"></div><span class="garage-view mono" aria-hidden="true">FRONT QUARTER</span><p class="garage-help" id="garageHelp">Drag to rotate</p></div><aside class="garage-info" aria-label="Mods for the selected angle"><p class="eyebrow">VIEW / MODS</p><h3 id="mod-title">Front quarter</h3><div id="mod-cards" aria-live="polite"></div></aside></div>
 <div class="garage-controls" aria-label="Jump to an angle"><button data-angle="front" type="button" aria-pressed="true">Front</button><button data-angle="side" type="button" aria-pressed="false">Wheels & brakes</button><button data-angle="rear" type="button" aria-pressed="false">Rear</button><button data-angle="under" type="button" aria-pressed="false">Underbody</button></div>
@@ -22,4 +22,20 @@
       <figcaption>In the paddock <span>· Circuit de Mirecourt</span></figcaption>
     </figure>
   </div>
-</section></main></div></body></html>
+</section>
+<dialog class="track-viewer" aria-label="Track photos">
+  <div class="track-viewer-panel">
+    <div class="track-viewer-top">
+      <span class="track-viewer-count" aria-hidden="true"></span>
+      <button type="button" class="track-viewer-close" autofocus>Close</button>
+    </div>
+    <figure>
+      <img class="track-viewer-image" alt="">
+      <figcaption class="track-viewer-caption" aria-live="polite"></figcaption>
+    </figure>
+    <div class="track-viewer-controls">
+      <button type="button" data-track-step="-1">Previous</button>
+      <button type="button" data-track-step="1">Next</button>
+    </div>
+  </div>
+</dialog></main></div></body></html>
