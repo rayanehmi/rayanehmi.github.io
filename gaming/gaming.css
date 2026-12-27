@@ -425,3 +425,17 @@
   inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%;
   mask-image: none; opacity: .58;
 }
+
+/* Keep each console and its game aligned when browsing the timeline. */
+.timeline-arrows:not([hidden]) { align-items: center; flex-shrink: 0; }
+.timeline-position {
+  min-width: 3.2em; text-align: center; color: #d3bfdc;
+  font: 550 .72rem/1 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+.console-track { scroll-snap-type: x proximity; }
+.gaming-timeline-list > li { scroll-snap-align: start; }
+.gaming-timeline-list > li:last-child { scroll-snap-align: end; }
+@media (max-width: 380px) {
+  .timeline-heading { flex-wrap: wrap; align-items: center; gap: .55rem; margin-bottom: .85rem; }
+  .timeline-heading h2 { margin: 0; }
+}
